@@ -1,0 +1,19 @@
+{
+  "name": "citizen-connect-main",
+  "version": "1.0.0",
+  "description": "The PWD Complaint System is a web application designed to facilitate the submission and tracking of complaints by citizens. It provides a user-friendly interface for both citizens and staff members to manage complaints efficiently.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.3"
+  }
+}

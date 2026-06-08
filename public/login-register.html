@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CITIZEN CONNECT</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <h1>CITIZEN CONNECT</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Choice Buttons -->
+  <section>
+    <div class="form-container" id="choice-container">
+      <h2 class="form-title">Welcome!</h2>
+      <button class="btn" id="staff-btn">Staff Login</button>
+      <button class="btn" id="citizen-btn">Citizen Login</button>
+    </div>
+
+    <!-- Staff Login Form -->
+    <div class="form-container hidden" id="staff-form-container">
+      <h2 class="form-title">Staff Login</h2>
+      <form id="staff-login-form">
+        <div class="form-group">
+          <label for="staff-username">Username</label>
+          <input type="text" id="staff-username" name="staff-username" required>
+        </div>
+        <div class="form-group">
+          <label for="staff-password">Password</label>
+          <input type="password" id="staff-password" name="staff-password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+    </div>
+
+    <!-- Citizen Login Form -->
+    <div class="form-container hidden" id="citizen-form-container">
+      <h2 class="form-title">Citizen Login</h2>
+      <form id="citizen-login-form">
+        <div class="form-group">
+          <label for="citizen-username">Username or Email</label>
+          <input type="text" id="citizen-username" name="citizen-username" required>
+        </div>
+        <div class="form-group">
+          <label for="citizen-password">Password</label>
+          <input type="password" id="citizen-password" name="citizen-password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="copyright">
+        &copy; 2025 CITIZEN CONNECT. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Show staff or citizen login form based on button click
+    document.getElementById("staff-btn").onclick = function() {
+      document.getElementById("choice-container").classList.add("hidden");
+      document.getElementById("staff-form-container").classList.remove("hidden");
+    };
+    document.getElementById("citizen-btn").onclick = function() {
+      document.getElementById("choice-container").classList.add("hidden");
+      document.getElementById("citizen-form-container").classList.remove("hidden");
+    };
+
+    // Redirect to home page after login
+    document.getElementById("staff-login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      window.location.href = "index.html";
+    });
+    document.getElementById("citizen-login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

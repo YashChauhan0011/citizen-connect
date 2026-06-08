@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITIZEN CONNECT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-hard-hat"></i>
+                <h1>CITIZEN CONNECT</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="register.html">File Complaint</a></li>
+                    <li><a href="track.html">Track Complaint</a></li>
+                    <li><a href="login.html">Staff Login</a></li>
+                    <li><a href="citizen-login.html">Citizen Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="particles-js" style="position: relative;">
+        <div class="container hero-content" data-aos="fade-up" data-aos-duration="1000" style="position: relative; z-index: 10;">
+            <h2 data-aos="fade-up" data-aos-delay="200">Report Public Works Issues Quickly & Easily</h2>
+            <p data-aos="fade-up" data-aos-delay="400">Help us keep your community infrastructure in perfect condition by reporting road damage, water issues, electrical problems and more.</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn">File a Complaint</a>
+                <a href="track.html" class="btn btn-accent">Track Your Complaint</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>How It Works</h2>
+                <p>Our streamlined process makes it easy to report issues and get them resolved quickly</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>File a Complaint</h3>
+                    <p>Report issues with roads, water supply, street lights, drainage and other public infrastructure</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>Get Tracking ID</h3>
+                    <p>Receive a unique tracking ID to monitor the status of your complaint anytime</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>We Fix the Issue</h3>
+                    <p>Our skilled PWD team addresses the problem efficiently and effectively</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Confirm Resolution</h3>
+                    <p>Get notified when your issue is resolved and confirm the work is satisfactory</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CITIZEN CONNECT</h3>
+                    <p>Helping citizens report public works issues quickly and efficiently for faster resolution.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="register.html">File Complaint</a>
+                    <a href="track.html">Track Complaint</a>
+                    <a href="login.html">Staff Login</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@pwdcomplaints.gov</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Main Street, City, State</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Public Works Department Complaint System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            once: true,
+            offset: 100
+        });
+
+        // Initialize Particles.js in the hero section
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS("particles-js", {
+                "particles": {
+                    "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": "#ffffff" },
+                    "shape": { "type": "circle" },
+                    "opacity": { "value": 0.5, "random": false },
+                    "size": { "value": 3, "random": true },
+                    "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
+                    "move": { "enable": true, "speed": 3, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": { "enable": true, "mode": "grab" },
+                        "onclick": { "enable": true, "mode": "push" },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": { "distance": 140, "line_linked": { "opacity": 1 } },
+                        "push": { "particles_nb": 4 }
+                    }
+                },
+                "retina_detect": true
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.createElement('button');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            mobileMenuBtn.classList.add('mobile-menu-toggle');
+            document.querySelector('.header-content').appendChild(mobileMenuBtn);
+            
+            // Dynamic Navbar Update for Logged-In Citizens
+            const token = localStorage.getItem('citizenToken');
+            if (token) {
+                const navLinks = document.querySelectorAll('nav ul li a');
+                navLinks.forEach(link => {
+                    if (link.textContent.includes('Citizen Login')) {
+                        link.textContent = 'My Profile';
+                        link.href = 'profile.html';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

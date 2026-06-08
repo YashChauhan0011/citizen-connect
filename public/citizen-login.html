@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Portal - CITIZEN CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-toggle {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+    .auth-toggle .btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid #e2e8f0;
+      box-shadow: none;
+    }
+    .auth-toggle .btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: white;
+      border: none;
+      box-shadow: var(--shadow-md);
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <i class="fas fa-hard-hat"></i>
+        <h1>CITIZEN CONNECT</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="citizen-login.html" class="active">Citizen Portal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Citizen Login Section -->
+  <section class="form-container">
+    <div class="auth-toggle">
+      <button class="btn active" id="tab-login">Login</button>
+      <button class="btn" id="tab-signup">Sign Up</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-view">
+      <h2 class="form-title">Citizen Login</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-accent" style="width: 100%;">Login to Portal</button>
+      </form>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signup-view" class="hidden">
+      <h2 class="form-title">Create an Account</h2>
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password" required>
+        </div>
+        <button type="submit" class="btn btn-accent" style="width: 100%;">Sign Up</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>PWD Complaint System</h3>
+          <p>Helping citizens report public works issues quickly and efficiently for faster resolution.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="register.html">File Complaint</a>
+          <a href="track.html">Track Complaint</a>
+          <a href="login.html">Staff Login</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2023 Public Works Department Complaint System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // If already logged in, redirect to profile
+      if (localStorage.getItem('citizenToken')) {
+        window.location.href = "profile.html";
+        return;
+      }
+
+      const tabLogin = document.getElementById("tab-login");
+      const tabSignup = document.getElementById("tab-signup");
+      const viewLogin = document.getElementById("login-view");
+      const viewSignup = document.getElementById("signup-view");
+
+      // Toggle views
+      tabLogin.addEventListener("click", () => {
+        tabLogin.classList.add("active");
+        tabSignup.classList.remove("active");
+        viewLogin.classList.remove("hidden");
+        viewSignup.classList.add("hidden");
+      });
+
+      tabSignup.addEventListener("click", () => {
+        tabSignup.classList.add("active");
+        tabLogin.classList.remove("active");
+        viewSignup.classList.remove("hidden");
+        viewLogin.classList.add("hidden");
+      });
+
+      // Handle Login
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value.trim();
+        
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          
+          if (data.success) {
+            alert("Login Successful!");
+            localStorage.setItem('citizenToken', data.token);
+            window.location.href = "profile.html"; 
+          } else {
+            alert(data.message || "Invalid credentials.");
+          }
+        } catch(err) {
+          console.error(err);
+          alert("Server error. Ensure the backend server and MongoDB are running.");
+        }
+      });
+
+      // Handle Sign Up
+      document.getElementById("signup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("signup-name").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const password = document.getElementById("signup-password").value.trim();
+        
+        try {
+          const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+          });
+          const data = await res.json();
+          
+          if (data.success) {
+            alert("Account created successfully! You are now logged in.");
+            localStorage.setItem('citizenToken', data.token);
+            window.location.href = "profile.html"; 
+          } else {
+            alert(data.message || "Registration failed.");
+          }
+        } catch(err) {
+          console.error(err);
+          alert("Server error. Ensure the backend server and MongoDB are running.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

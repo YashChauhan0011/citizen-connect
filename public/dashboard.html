@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CITIZEN CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <i class="fas fa-hard-hat"></i>
+        <h1>CITIZEN CONNECT</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="index.html">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Table -->
+  <section>
+    <div class="container">
+      <table class="hero-table">
+        <tr>
+          <th colspan="2">Complaint Dashboard</th>
+        </tr>
+        <tr>
+          <td style="width:30%;"><strong>Description</strong></td>
+          <td>View and manage complaints submitted by citizens.</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Dashboard Stats Table -->
+  <section>
+    <div class="container">
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Pending</th>
+            <th>In Progress</th>
+            <th>Resolved</th>
+          </tr>
+        </thead>
+        <tbody id="stats-body">
+          <tr>
+            <td>...</td>
+            <td>...</td>
+            <td>...</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Complaints Table -->
+      <table class="complaints-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Citizen</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+        <tbody id="complaints-body">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="copyright">
+        &copy; 2025 CITIZEN CONNECT. All rights reserved.
+      </p>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Check if logged in (very simple check for this prototype)
+      if (!localStorage.getItem('staffToken')) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const fetchComplaints = async () => {
+        try {
+          const res = await fetch('/api/complaints');
+          const data = await res.json();
+          if (data.success) {
+            renderDashboard(data.data);
+          } else {
+            alert('Failed to load complaints');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Server error');
+        }
+      };
+
+      const renderDashboard = (complaints) => {
+        let pending = 0, inProgress = 0, resolved = 0;
+        let tableHTML = '';
+
+        complaints.forEach(c => {
+          if (c.status === 'Pending') pending++;
+          else if (c.status === 'In Progress') inProgress++;
+          else if (c.status === 'Resolved') resolved++;
+
+          let statusClass = "status-pending";
+          if (c.status === 'In Progress') statusClass = "status-in-progress";
+          if (c.status === 'Resolved') statusClass = "status-resolved";
+
+          tableHTML += `
+            <tr>
+              <td>${c.trackingId}</td>
+              <td>${c.name}</td>
+              <td>${c.type}</td>
+              <td>${c.location}</td>
+              <td><span class="status ${statusClass}">${c.status}</span></td>
+              <td>
+                <select onchange="updateStatus('${c._id}', this.value)" style="padding:0.3rem;">
+                  <option value="Pending" ${c.status==='Pending'?'selected':''}>Pending</option>
+                  <option value="In Progress" ${c.status==='In Progress'?'selected':''}>In Progress</option>
+                  <option value="Resolved" ${c.status==='Resolved'?'selected':''}>Resolved</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        });
+
+        document.getElementById('stats-body').innerHTML = `
+          <tr>
+            <td>${pending}</td>
+            <td>${inProgress}</td>
+            <td>${resolved}</td>
+          </tr>
+        `;
+
+        document.getElementById('complaints-body').innerHTML = tableHTML || '<tr><td colspan="6">No complaints found.</td></tr>';
+      };
+
+      window.updateStatus = async (id, newStatus) => {
+        try {
+          const res = await fetch(`/api/complaints/${id}/status`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: newStatus })
+          });
+          const data = await res.json();
+          if (data.success) {
+            fetchComplaints(); // reload
+          } else {
+            alert('Failed to update status');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Server error');
+        }
+      };
+
+      // Handle logout
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        if (link.textContent === 'Logout') {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('staffToken');
+            window.location.href = 'index.html';
+          });
+        }
+      });
+
+      // Initial fetch
+      fetchComplaints();
+    });
+  </script>
+</body>
+</html>

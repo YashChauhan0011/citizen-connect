@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - CITIZEN CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-header {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .profile-header h2 {
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    .profile-header p {
+      color: var(--text-muted);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <i class="fas fa-hard-hat"></i>
+        <h1>CITIZEN CONNECT</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="register.html">File Complaint</a></li>
+          <li><a href="track.html">Track Complaint</a></li>
+          <li><a href="profile.html" class="active">My Profile</a></li>
+          <li><a href="#" id="logout-btn" style="color: var(--accent);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3rem; min-height: 60vh;">
+    <!-- Profile Info -->
+    <div class="profile-header" id="profile-info">
+      <h2>Loading Profile...</h2>
+    </div>
+
+    <!-- User's Complaints -->
+    <div class="section-title" style="margin-bottom: 2rem; text-align: left;">
+      <h2>My Filed Complaints</h2>
+      <p>Track the status of all the issues you have reported.</p>
+    </div>
+
+    <div id="complaints-container">
+      <!-- Table will be injected here -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="copyright">
+        &copy; 2025 Public Works Department Complaint System. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const token = localStorage.getItem('citizenToken');
+      if (!token) {
+        alert("Please log in to view your profile.");
+        window.location.href = "citizen-login.html";
+        return;
+      }
+
+      // Logout handler
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('citizenToken');
+        window.location.href = 'index.html';
+      });
+
+      try {
+        const res = await fetch('/api/user/profile', {
+          headers: {
+            'Authorization': 'Bearer ' + token
+          }
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          // Render Profile
+          document.getElementById('profile-info').innerHTML = `
+            <h2><i class="fas fa-user-circle"></i> ${data.user.name}</h2>
+            <p>${data.user.email}</p>
+          `;
+
+          // Render Complaints
+          const container = document.getElementById('complaints-container');
+          if (data.complaints.length === 0) {
+            container.innerHTML = `<div class="empty-state">You haven't filed any complaints yet.</div>`;
+          } else {
+            let html = `
+              <table class="complaints-table">
+                <thead>
+                  <tr>
+                    <th>Tracking ID</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+            `;
+            data.complaints.forEach(c => {
+              const date = new Date(c.createdAt).toLocaleDateString();
+              let statusClass = 'status-pending';
+              if (c.status === 'In Progress') statusClass = 'status-in-progress';
+              if (c.status === 'Resolved') statusClass = 'status-resolved';
+              
+              html += `
+                <tr>
+                  <td><strong>${c.trackingId}</strong></td>
+                  <td>${c.type}</td>
+                  <td>${c.location}</td>
+                  <td>${date}</td>
+                  <td><span class="status ${statusClass}">${c.status}</span></td>
+                </tr>
+              `;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+          }
+        } else {
+          alert("Session expired. Please log in again.");
+          localStorage.removeItem('citizenToken');
+          window.location.href = 'citizen-login.html';
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById('profile-info').innerHTML = `<h2>Error loading profile.</h2>`;
+      }
+    });
+  </script>
+</body>
+</html>

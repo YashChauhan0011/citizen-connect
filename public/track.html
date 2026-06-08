@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint - CITIZEN CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <i class="fas fa-hard-hat"></i>
+        <h1>CITIZEN CONNECT</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="track.html" class="active">Track Complaint</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h2>Track Your Complaint</h2>
+      <p>Enter your complaint ID below to check its current status.</p>
+    </div>
+  </section>
+
+  <!-- Tracking Form -->
+  <section>
+    <div class="container">
+      <div class="form-container">
+        <h2 class="form-title">Check Complaint Status</h2>
+        <form id="track-form">
+          <div class="form-group">
+            <label for="track-id">Complaint ID</label>
+            <input type="text" id="track-id" required>
+          </div>
+          <button type="submit" class="btn"><i class="fas fa-search"></i> Check Status</button>
+        </form>
+        <div id="status-result" style="margin-top:20px; font-weight:600; text-align:center;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="copyright">
+        &copy; 2025 CITIZEN CONNECT. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("track-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("track-id").value.trim();
+      const resultDiv = document.getElementById("status-result");
+      
+      try {
+        resultDiv.innerHTML = "Loading...";
+        const res = await fetch(`/api/complaints/${id}`);
+        const data = await res.json();
+        
+        if (data.success) {
+          const c = data.data;
+          let statusColor = "orange";
+          if (c.status === 'In Progress') statusColor = "blue";
+          if (c.status === 'Resolved') statusColor = "green";
+          
+          resultDiv.innerHTML = `
+            <div style="border:1px solid #ddd; padding: 1rem; border-radius: 5px; text-align: left;">
+              <p><strong>Tracking ID:</strong> ${c.trackingId}</p>
+              <p><strong>Type:</strong> ${c.type}</p>
+              <p><strong>Location:</strong> ${c.location}</p>
+              <p><strong>Status:</strong> <span style="color:${statusColor};">${c.status}</span></p>
+              <p><strong>Description:</strong> ${c.description}</p>
+            </div>
+          `;
+        } else {
+          resultDiv.innerHTML = `<span style="color:red;">${data.message || 'Complaint not found'}</span>`;
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Please try again.");
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const token = localStorage.getItem('citizenToken');
+        if (token) {
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                if (link.textContent.includes('Citizen Login')) {
+                    link.textContent = 'My Profile';
+                    link.href = 'profile.html';
+                }
+            });
+        }
+    });
+  </script>
+</body>
+</html>

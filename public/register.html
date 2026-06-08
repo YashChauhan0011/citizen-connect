@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Complaint - CITIZEN CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <i class="fas fa-hard-hat"></i>
+        <h1>CITIZEN CONNECT</h1>      
+    </div>
+      <nav>
+        <ul>
+          <li><a href="register.html" class="active">File Complaint</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h2>File a New Complaint</h2>
+      <p>Fill out the form below to report an issue with public infrastructure.</p>
+    </div>
+  </section>
+
+  <!-- Complaint Form -->
+  <section>
+    <div class="container">
+      <div class="form-container">
+        <h2 class="form-title">Complaint Form</h2>
+        <form id="complaint-form">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label for="contact">Contact (Email / Phone)</label>
+            <input type="text" id="contact" required>
+          </div>
+          <div class="form-group">
+            <label for="type">Complaint Type</label>
+            <select id="type" required>
+              <option value="">Select</option>
+              <option>Road</option>
+              <option>Streetlight</option>
+              <option>Water</option>
+              <option>Drainage</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" required>
+          </div>
+          <div class="form-group">
+            <label for="desc">Description</label>
+            <textarea id="desc" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="photo">Upload Photo (optional)</label>
+            <input type="file" id="photo" accept="image/*">
+          </div>
+          <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="copyright">
+        &copy; 2025 Public Works Department Complaint System. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("complaint-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById("name").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const type = document.getElementById("type").value;
+      const location = document.getElementById("location").value.trim();
+      const description = document.getElementById("desc").value.trim();
+      const token = localStorage.getItem('citizenToken') || '';
+
+      try {
+        const res = await fetch('/api/complaints', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': token ? 'Bearer ' + token : ''
+          },
+          body: JSON.stringify({ name, contact, type, location, description })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          alert("Complaint submitted successfully! Your Tracking ID: " + data.trackingId);
+          document.getElementById("complaint-form").reset();
+          if (token) {
+            window.location.href = 'profile.html';
+          }
+        } else {
+          alert(data.message || "Failed to submit complaint.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Please try again.");
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const token = localStorage.getItem('citizenToken');
+        if (token) {
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                if (link.textContent.includes('Citizen Login')) {
+                    link.textContent = 'My Profile';
+                    link.href = 'profile.html';
+                }
+            });
+        }
+    });
+  </script>
+</body>
+</html>
